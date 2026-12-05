@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Forever? ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9aaf, #ffcce0, #ffe4ec);
+    overflow: hidden;
+    text-align: center;
+}
+
+.container, .success {
+    width: 90%;
+    max-width: 550px;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(255,50,120,0.2);
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff2875;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #777;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #e83e78;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 65px;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#yesBtn {
+    background: #ff2875;
+    color: white;
+    z-index: 5;
+}
+
+#noBtn {
+    background: #777;
+    color: white;
+}
+
+.small {
+    color: #aaa;
+    margin-top: 30px;
+}
+
+.success {
+    display: none;
+    animation: pop 0.6s ease;
+}
+
+.success p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.love {
+    margin-top: 25px;
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 { font-size: 26px; }
+    .container, .success { padding: 30px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <div class="emoji">🥺❤️</div>
+
+    <h1>Will You Be My Forever?</h1>
+
+    <p class="message">
+        Every moment with you is special.<br>
+        I want to make beautiful memories with you forever. 💗
+    </p>
+
+    <h2>So, what do you say? 💍</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">YES! ❤️</button>
+        <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <p class="small">Choose wisely hehe 😏</p>
+</div>
+
+<div class="success" id="success">
+    <div class="emoji">🥹💖</div>
+    <h1>YAYYYYY!!! ❤️</h1>
+    <h2>You are mine forever! 💍</h2>
+
+    <p>
+        I promise to make you smile,<br>
+        love you endlessly and stay with you forever. 🥰
+    </p>
+
+    <h1 class="love">I LOVE YOU! ❤️</h1>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const main = document.getElementById("main");
+const success = document.getElementById("success");
+
+let yesSize = 1;
+let noClicks = 0;
+
+noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    // YES gets bigger every time
+    yesSize += 0.25;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    // NO runs to another position
+    noBtn.style.position = "fixed";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.left = Math.max(10, Math.random() * maxX) + "px";
+    noBtn.style.top = Math.max(10, Math.random() * maxY) + "px";
+
+    const messages = [
+        "Are you sure? 🥺",
+        "Think again! 💗",
+        "Pleaseeee! 😭",
+        "Don't break my heart! 💔",
+        "Just click YES! ❤️",
+        "You know you want to! 😘"
+    ];
+
+    noBtn.innerText = messages[
+        Math.min(noClicks - 1, messages.length - 1)
+    ];
+
+    // NO disappears, YES becomes huge
+    if (yesSize >= 3) {
+        noBtn.style.display = "none";
+        yesBtn.style.transform = "scale(2.5)";
+        document.querySelector(".small").innerText =
+            "Only one answer left... ❤️";
+    }
+});
+
+// YES celebration
+yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    success.style.display = "block";
+    createHearts();
+});
+
+// Floating hearts
+function createHearts() {
+    for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+
+            heart.innerText = ["❤️", "💖", "💕", "💗", "💘"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 30) + "px";
+            heart.style.animationDuration =
+                (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }, i * 100);
+    }
+}
+
+// Background hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = "6s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
